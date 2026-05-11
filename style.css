@@ -1,0 +1,276 @@
+:root {
+    --bg-color: #0a0a0c;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --accent-motivation: #ff6b35;
+    --accent-heal: #4ecdc4;
+    --accent-calm: #a8dadc;
+    --accent-positive: #ffbe0b;
+    --accent-connection: #ff006e;
+    --accent-inspiration: #8338ec;
+    --accent-confidence: #3a86ff;
+    --accent-general: #ffffff;
+    --transition-speed: 0.5s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(58, 134, 255, 0.1) 0%, transparent 80%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.app-container {
+    width: 95%;
+    max-width: 900px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* View Switching */
+.view {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all var(--transition-speed) cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.view.active {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.app-header {
+    margin-bottom: 20px;
+}
+
+.app-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.5) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.app-subtitle {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-top: 20px;
+}
+
+.mood-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.mood-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 30px 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mood-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-icon {
+    font-size: 2rem;
+}
+
+.btn-label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.mood-btn:hover .btn-label {
+    color: #fff;
+}
+
+/* Quote View Styles */
+.quote-display-area {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quote-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    padding: 80px 50px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+}
+
+.quote-card::before {
+    content: '“';
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    font-size: 7rem;
+    font-family: 'Noto Serif JP', serif;
+    color: rgba(255, 255, 255, 0.05);
+}
+
+.quote-text {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.2rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.quote-author {
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.actions {
+    margin-top: 30px;
+}
+
+.back-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    color: #fff;
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Mood Colors */
+[data-mood="motivation"]:hover { border-color: var(--accent-motivation); }
+[data-mood="heal"]:hover { border-color: var(--accent-heal); }
+[data-mood="calm"]:hover { border-color: var(--accent-calm); }
+[data-mood="positive"]:hover { border-color: var(--accent-positive); }
+[data-mood="connection"]:hover { border-color: var(--accent-connection); }
+[data-mood="inspiration"]:hover { border-color: var(--accent-inspiration); }
+[data-mood="confidence"]:hover { border-color: var(--accent-confidence); }
+
+.app-footer {
+    margin-top: 60px;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+    .app-title {
+        font-size: 2.8rem;
+    }
+    
+    .app-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .mood-selector {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .mood-btn {
+        padding: 20px 10px;
+        border-radius: 18px;
+    }
+
+    .btn-icon {
+        font-size: 1.6rem;
+    }
+
+    .btn-label {
+        font-size: 0.9rem;
+    }
+
+    .quote-display-area {
+        min-height: 300px;
+        padding: 0 10px;
+    }
+
+    .quote-card {
+        padding: 60px 30px;
+        border-radius: 30px;
+    }
+
+    .quote-card::before {
+        font-size: 5rem;
+        top: 10px;
+        left: 20px;
+    }
+
+    .quote-text {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+    }
+
+    .quote-author {
+        font-size: 1.1rem;
+    }
+    
+    .back-btn {
+        width: 100%;
+        padding: 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .mood-selector {
+        grid-template-columns: 1fr;
+    }
+    
+    .app-title {
+        font-size: 2.2rem;
+    }
+}
